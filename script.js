@@ -207,12 +207,14 @@ form.addEventListener('submit', (ev) => {
   formMessage.textContent = 'Success! Form validated — ready to submit to the server.';
   formMessage.style.color = '#10b981';
 
+  form.reset();
+
   // Optionally collect data
   const payload = {
     name: nameInput.value.trim(),
     email: emailInput.value.trim(),
     phone: phoneInput.value.trim() || null
-    // IMPORTANT: in real apps never send plain password unless over HTTPS and following best practices
+    
   };
   console.log('Validated payload:', payload);
 
